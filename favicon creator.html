@@ -268,6 +268,13 @@ pre.code .cl:hover{background:rgba(139,92,246,.08)}
 .exp .ei{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(140deg,rgba(139,92,246,.35),rgba(255,46,136,.25))}
 .exp .et{font-size:12.5px;font-weight:800}
 .exp .es{font-size:10.5px;color:var(--dim);font-family:var(--mono)}
+.ico-panel{border:1px solid var(--line);border-radius:13px;padding:10px 11px;background:rgba(9,6,18,.5)}
+.ico-sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ico-size{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer;transition:.15s}
+.ico-size:hover{border-color:var(--line2)}
+.ico-size input{accent-color:var(--magenta);margin:0;cursor:pointer}
+.ico-size.on{border-color:var(--magenta);color:var(--text);background:rgba(139,92,246,.12)}
+.ico-info{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:8px}
 .exp.done{border-color:var(--ok);background:rgba(52,211,153,.14)}
 .how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px}
 .step{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(165deg,rgba(28,20,54,.8),rgba(9,6,18,.6))}
@@ -354,9 +361,9 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;colo
 <section id="studio">
   <div class="hero">
     <div>
-      <span class="eyebrow">Векторная мастерская пиксель-арта</span>
-      <h1>16 × 16 пикселей → <span class="gr">чистый SVG</span></h1>
-      <p class="lead">Загрузите PNG-иконку и превратите её в вектор четырьмя способами: попиксельно, слитыми прямоугольниками, путями по цветам или плавными кривыми. Правьте палитру и отдельные пиксеты, сравнивайте с оригиналом шторкой и забирайте код. Всё считается локально — файл никуда не отправляется.</p>
+      <span class="eyebrow">Мастерская фавиконок · 16×16</span>
+      <h1>Картинка → <span class="gr">готовый favicon</span></h1>
+      <p class="lead">Загрузите картинку — она впишется в сетку 16×16, а вы соберёте из неё фавикон: SVG для современных браузеров и ICO сразу с тремя размерами (16, 32, 48) в одном файле. Правьте пиксели и палитру, сравнивайте со шторкой. Последняя картинка сохраняется автоматически — откройте страницу заново, и она будет на холсте. Всё считается локально, файлы никуда не отправляются.</p>
     </div>
     <div class="hero-side">
       <div class="pill-row"><span class="pill"><span class="led"></span>Элементов <b id="pillEls">—</b></span><span class="pill">SVG <b id="pillSize">—</b></span><span class="pill">Расчёт <b id="pillTime">—</b></span></div>
@@ -381,8 +388,9 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;colo
           <div class="hint">Картинки другого размера вписываются в сетку 16×16 с сохранением пропорций.</div>
         </div>
         <div class="sep"></div>
-        <div class="sub">Готовые спрайты</div>
-        <div class="demos" id="demoGrid"></div>
+        <div class="sub">Недавние картинки</div>
+        <div class="demos" id="recentGrid"></div>
+        <div class="hint" id="recentHint">Последние загруженные изображения сохраняются в этом браузере автоматически.</div>
         <div class="sep"></div>
         <button class="btn wide sm" id="restoreBtn"><svg class="ic"><use href="#i-reset"/></svg>Вернуть исходные пиксели</button>
       </div>

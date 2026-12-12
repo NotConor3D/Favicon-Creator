@@ -268,6 +268,24 @@ pre.code .cl:hover{background:rgba(139,92,246,.08)}
 .exp .ei{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(140deg,rgba(139,92,246,.35),rgba(255,46,136,.25))}
 .exp .et{font-size:12.5px;font-weight:800}
 .exp .es{font-size:10.5px;color:var(--dim);font-family:var(--mono)}
+.ico-panel{border:1px solid var(--line);border-radius:13px;padding:10px 11px;background:rgba(9,6,18,.5)}
+.ico-sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ico-size{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer;transition:.15s}
+.ico-size:hover{border-color:var(--line2)}
+.ico-size input{accent-color:var(--magenta);margin:0;cursor:pointer}
+.ico-size.on{border-color:var(--magenta);color:var(--text);background:rgba(139,92,246,.12)}
+.ico-info{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:8px}
+.ico-extra{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.ie-row{display:flex;align-items:center;gap:7px;font-size:11px;border:1px solid var(--line);border-radius:9px;padding:4px 8px;background:rgba(255,255,255,.03)}
+.ie-row canvas{width:22px;height:22px;image-rendering:pixelated;border-radius:5px;background:#0b0716;box-shadow:0 0 0 1px var(--line2);flex:0 0 auto}
+.ie-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-family:var(--mono);font-size:10.5px}
+.ie-x{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;display:grid;place-items:center;transition:.15s;flex:0 0 auto;padding:0}
+.ie-x:hover{color:var(--danger);border-color:rgba(251,113,133,.4)}
+.ie-x .ic{width:10px;height:10px}
+.demo .demux{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:6px;border:none;background:rgba(9,6,18,.82);color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0;opacity:0;transition:.15s}
+.demo:hover .demux{opacity:1}
+.demo .demux:hover{color:var(--danger)}
+.demo .demux .ic{width:10px;height:10px}
 .exp.done{border-color:var(--ok);background:rgba(52,211,153,.14)}
 .how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px}
 .step{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(165deg,rgba(28,20,54,.8),rgba(9,6,18,.6))}
@@ -330,6 +348,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;colo
 <symbol id="i-open" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
 <symbol id="i-dup" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
 <symbol id="i-wipe" viewBox="0 0 24 24"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15l-1.9-4.1L5.5 9l4.6-1.4z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></symbol>
@@ -354,9 +373,9 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;colo
 <section id="studio">
   <div class="hero">
     <div>
-      <span class="eyebrow">Векторная мастерская пиксель-арта</span>
-      <h1>16 × 16 пикселей → <span class="gr">чистый SVG</span></h1>
-      <p class="lead">Загрузите PNG-иконку и превратите её в вектор четырьмя способами: попиксельно, слитыми прямоугольниками, путями по цветам или плавными кривыми. Правьте палитру и отдельные пиксеты, сравнивайте с оригиналом шторкой и забирайте код. Всё считается локально — файл никуда не отправляется.</p>
+      <span class="eyebrow">Мастерская фавиконок · 16×16</span>
+      <h1>Картинка → <span class="gr">готовый favicon</span></h1>
+      <p class="lead">Загрузите картинку — она впишется в сетку 16×16, а вы соберёте из неё фавикон: SVG для современных браузеров и ICO сразу с тремя размерами (16, 32, 48) в одном файле. Правьте пиксели и палитру, сравнивайте со шторкой. Последняя картинка сохраняется автоматически — откройте страницу заново, и она будет на холсте. Всё считается локально, файлы никуда не отправляются.</p>
     </div>
     <div class="hero-side">
       <div class="pill-row"><span class="pill"><span class="led"></span>Элементов <b id="pillEls">—</b></span><span class="pill">SVG <b id="pillSize">—</b></span><span class="pill">Расчёт <b id="pillTime">—</b></span></div>
@@ -381,8 +400,9 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;colo
           <div class="hint">Картинки другого размера вписываются в сетку 16×16 с сохранением пропорций.</div>
         </div>
         <div class="sep"></div>
-        <div class="sub">Готовые спрайты</div>
-        <div class="demos" id="demoGrid"></div>
+        <div class="sub">Недавние картинки</div>
+        <div class="demos" id="recentGrid"></div>
+        <div class="hint" id="recentHint">Последние загруженные изображения сохраняются в этом браузере автоматически.</div>
         <div class="sep"></div>
         <button class="btn wide sm" id="restoreBtn"><svg class="ic"><use href="#i-reset"/></svg>Вернуть исходные пиксели</button>
       </div>
@@ -518,6 +538,20 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;colo
           <button class="exp" id="copyUri"><span class="ei"><svg class="ic"><use href="#i-link"/></svg></span><span><span class="et">Копировать data-URI</span><br><span class="es">base64, для &lt;img src&gt;</span></span></button>
           <button class="exp" id="copyCss"><span class="ei"><svg class="ic"><use href="#i-css"/></svg></span><span><span class="et">Копировать CSS</span><br><span class="es">background-image</span></span></button>
           <button class="exp" id="dlPng"><span class="ei"><svg class="ic"><use href="#i-img"/></svg></span><span><span class="et">Скачать PNG ×N</span><br><span class="es" id="expPngInfo">растеризация вектора</span></span></button>
+        </div>
+        <div class="sep"></div>
+        <div class="ico-panel">
+          <div class="lbl"><span>Фавикон .ico</span></div>
+          <div class="hint" style="margin:4px 0 0">Один файл favicon.ico с несколькими размерами — браузер сам выберет нужный.</div>
+          <div class="ico-sizes" id="icoSizes">
+            <label class="ico-size on"><input type="checkbox" value="16" checked>16×16</label>
+            <label class="ico-size on"><input type="checkbox" value="32" checked>32×32</label>
+            <label class="ico-size on"><input type="checkbox" value="48" checked>48×48</label>
+          </div>
+          <button class="btn wide sm" id="addCurrentIco" style="margin-top:9px"><svg class="ic"><use href="#i-plus"/></svg>Добавить текущую в .ico</button>
+          <div class="ico-extra" id="icoExtra"></div>
+          <div class="ico-info" id="icoInfo">—</div>
+          <button class="exp" id="dlIco" style="margin-top:9px"><span class="ei"><svg class="ic"><use href="#i-dl"/></svg></span><span><span class="et">Скачать favicon.ico</span><br><span class="es">16 · 32 · 48 в одном файле</span></span></button>
         </div>
         <div class="sep"></div>
         <div class="hint">Экспорт повторяет текущее состояние холста: режим, палитру, правки пикселей и подложку. Файлы собираются в браузере.</div>
@@ -900,6 +934,7 @@ function renderCode(){
   $('#codeLines').textContent=lines.length+' строк';
   $('#expSvgInfo').textContent=state.exportSize+'×'+state.exportSize+' · '+fmtBytes(last.bytes);
   $('#expPngInfo').textContent=state.exportSize+'×'+state.exportSize+' · из вектора';
+  renderIcoPanel();
 }
 function setMetric(id,val,kind){
   const el=$(id);
@@ -1034,7 +1069,7 @@ function loadFile(file){
   if(!/^image\//.test(file.type)){toast('Нужен PNG или другое изображение','err');blip(120,0.16,'sawtooth',0.03);return;}
   const url=URL.createObjectURL(file),img=new Image();
   img.onload=()=>{ingest(img,file.name,file.size,img.naturalWidth||16,img.naturalHeight||16);URL.revokeObjectURL(url);
-    lastSpriteIndex=-1;markDemo();toast('Загружено: '+file.name,'ok');chord([523,784],70);};
+    lastSpriteIndex=-1;markDemo();addRecent(editData,file.name);toast('Загружено: '+file.name,'ok');chord([523,784],70);};
   img.onerror=()=>{URL.revokeObjectURL(url);toast('Не удалось прочитать изображение','err');blip(120,0.16,'sawtooth',0.03);};
   img.src=url;
 }
@@ -1053,17 +1088,37 @@ function loadSpriteData(data,name,quiet){
   if(!quiet){toast('Спрайт «'+name.replace(/\.png$/,'')+'» на холсте','ok');chord([659,880],60);}
 }
 function markDemo(){$$('.demo').forEach((d,i)=>d.classList.toggle('active',i===lastSpriteIndex));}
-function buildDemos(){
-  const grid=$('#demoGrid');
-  grid.innerHTML=SPRITES.map((s,i)=>'<button class="demo" data-i="'+i+'" title="'+s.name+'"><canvas width="16" height="16"></canvas><span>'+s.name+'</span></button>').join('')+
-    '<button class="demo dice" data-i="-1" title="Случайный спрайт"><span class="dico">'+ic('i-dice')+'</span><span>Случайный</span></button>';
-  $$('.demo canvas',grid).forEach((cv,i)=>{const cx=cv.getContext('2d'),id=cx.createImageData(S,S);id.data.set(SPRITES[i].data);cx.putImageData(id,0,0);});
+/* ==== Недавние картинки: автосохранение в localStorage ==== */
+const RECENT_KEY='pixelforge16.recent.v1';
+let recents=[];
+function persistRecents(){try{localStorage.setItem(RECENT_KEY,JSON.stringify(recents));}catch(e){}}
+function loadRecents(){
+  try{const raw=localStorage.getItem(RECENT_KEY),a=raw?JSON.parse(raw):null;
+    if(Array.isArray(a))recents=a.filter(r=>r&&typeof r.px==='string'&&r.px.length===N*8).slice(0,6);
+  }catch(e){recents=[];}
+}
+function addRecent(data,name){
+  const px=pxToHexStr(data),now=Date.now();
+  recents=recents.filter(r=>r.px!==px);
+  recents.unshift({id:'r'+now.toString(36)+Math.floor(Math.random()*1000).toString(36),name:(name||'картинка').replace(/\.png$/,'').slice(0,40),px:px,created:now});
+  recents=recents.slice(0,6);
+  persistRecents();renderRecents();
+}
+function renderRecents(){
+  const grid=$('#recentGrid');if(!grid)return;
+  grid.innerHTML=recents.map((r,i)=>'<button class="demo" data-r="'+esc(r.id)+'" title="'+esc(r.name)+'"><canvas width="16" height="16"></canvas><span>'+esc(r.name)+'</span><span class="demux" data-x="'+esc(r.id)+'" title="Убрать из недавних">'+ic('i-x')+'</span></button>').join('');
+  $$('.demo canvas',grid).forEach((cv,i)=>{const cx=cv.getContext('2d'),id=cx.createImageData(S,S);id.data.set(hexStrToPx(recents[i].px));cx.putImageData(id,0,0);});
+  const hint=$('#recentHint');
+  if(hint)hint.textContent=recents.length?'Последние загруженные изображения сохраняются в этом браузере автоматически. Наведите и нажмите ×, чтобы убрать.':'Шаблонов больше нет — сюда автоматически попадают последние загруженные картинки (до 6).';
+}
+function bindRecents(){
+  const grid=$('#recentGrid');
   grid.addEventListener('click',e=>{
+    const x=e.target.closest('.demux');
+    if(x){recents=recents.filter(r=>r.id!==x.getAttribute('data-x'));persistRecents();renderRecents();blip(240,0.05,'triangle',0.025);return;}
     const b=e.target.closest('.demo');if(!b)return;
-    const i=parseInt(b.getAttribute('data-i'),10);
-    if(i===-1){const inv=randomInvader();lastSpriteIndex=-1;loadSpriteData(inv.data,inv.file);}
-    else{lastSpriteIndex=i;loadSpriteData(SPRITES[i].data,SPRITES[i].file);}
-    markDemo();
+    const id=b.getAttribute('data-r'),r=recents.find(t=>t.id===id);if(!r)return;
+    lastSpriteIndex=-1;loadSpriteData(hexStrToPx(r.px),r.name+'.png');markDemo();
   });
 }
 const SHELF_KEY='pixelforge16.shelf.v1';
@@ -1080,13 +1135,6 @@ function seedShelf(){
   let loaded=null;
   try{const raw=localStorage.getItem(SHELF_KEY);if(raw)loaded=JSON.parse(raw);}catch(e){loaded=null;}
   if(Array.isArray(loaded)&&loaded.length)shelf=loaded.filter(it=>it&&typeof it.px==='string'&&it.px.length===N*8);
-  if(!shelf.length){
-    shelf=[makeItem('Сердце · слияние',SPRITES[0].data,Object.assign({},DEFAULTS,{mode:'merge'})),
-      makeItem('Мухомор · пути',SPRITES[1].data,Object.assign({},DEFAULTS,{mode:'path'})),
-      makeItem('Призрак · кривые',SPRITES[2].data,Object.assign({},DEFAULTS,{mode:'trace',smooth:1.05,simplify:0.45,colors:8,crisp:false})),
-      makeItem('Звезда · мозаика',SPRITES[4].data,Object.assign({},DEFAULTS,{mode:'pixel',round:0.5,gap:0.22,colors:24,crisp:false,bg:true,bgColor:'#120a24'}))];
-    persistShelf();
-  }
 }
 function shelfView(){
   let list=shelf.slice();
@@ -1161,6 +1209,97 @@ function downloadPNG(){
   };
   img.onerror=()=>toast('Не удалось растеризовать SVG','err');
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(last.svg);
+}
+/* ==== Экспорт favicon.ico: несколько вариантов в одном файле ==== */
+const ICO_KEY='pixelforge16.ico.v1';
+const ICO_SIZES=[16,32,48];
+let icoExtras=[];
+function loadIcoExtras(){
+  try{const raw=localStorage.getItem(ICO_KEY),a=raw?JSON.parse(raw):null;
+    if(Array.isArray(a))icoExtras=a.filter(r=>r&&typeof r.px==='string'&&r.px.length===N*8).slice(0,4);
+  }catch(e){icoExtras=[];}
+}
+function persistIcoExtras(){try{localStorage.setItem(ICO_KEY,JSON.stringify(icoExtras));}catch(e){}}
+function icoSelectedSizes(){return ICO_SIZES.filter(sz=>$('#icoSizes input[value="'+sz+'"]').checked);}
+function renderIcoPanel(){
+  $$('#icoSizes .ico-size').forEach(l=>{l.classList.toggle('on',$('input',l).checked);});
+  const box=$('#icoExtra');
+  if(box)box.innerHTML=icoExtras.map(it=>'<div class="ie-row"><canvas width="16" height="16" data-c="'+esc(it.id)+'"></canvas><span class="ie-nm">'+esc(it.name)+'</span><button class="ie-x" data-rm="'+esc(it.id)+'" title="Убрать из .ico">'+ic('i-x')+'</button></div>').join('');
+  $$('#icoExtra canvas',box||document.createElement('div')).forEach(cv=>{
+    const it=icoExtras.find(t=>t.id===cv.getAttribute('data-c'));if(!it)return;
+    const cx=cv.getContext('2d'),id=cx.createImageData(S,S);id.data.set(hexStrToPx(it.px));cx.putImageData(id,0,0);
+  });
+  const info=$('#icoInfo');
+  if(info){
+    const sizes=icoSelectedSizes(),n=sizes.length*(1+icoExtras.length);
+    info.textContent=n?('В файле: '+sizes.map(s=>s+'px').join(' · ')+' — всего '+n+' изображ.'):('Выберите хотя бы один размер (16 / 32 / 48).'+(icoExtras.length?' Добавленные картинки тоже войдут в файл, когда выберете размер.':''));
+  }
+}
+function addCurrentToIco(){
+  const px=pxToHexStr(editData);
+  if(icoExtras.some(e=>e.px===px)){toast('Эта картинка уже добавлена в .ico','warn');blip(220,0.07,'triangle',0.025);return;}
+  if(icoExtras.length>=4){icoExtras.pop();toast('Список дополнений ограничен 4 картинками — самая старая убрана','warn');}
+  icoExtras.unshift({id:'x'+Date.now().toString(36)+Math.floor(Math.random()*1000).toString(36),name:baseName()+' · '+MODE_RU[state.mode],px:px});
+  persistIcoExtras();renderIcoPanel();
+  toast('Добавлено в favicon.ico: '+icoExtras[0].name,'ok');chord([659,988],55);
+}
+function rasterizeSvg(svg,size){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');c.width=size;c.height=size;
+      const cx=c.getContext('2d');cx.imageSmoothingEnabled=false;
+      cx.drawImage(img,0,0,size,size);
+      res(cx.getImageData(0,0,size,size));
+    };
+    img.onerror=()=>rej(new Error('raster'));
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  });
+}
+function buildICO(entries){
+  const n=entries.length,buf=new ArrayBuffer(6+n*16+entries.reduce((a,e)=>a+e.dib.length,0)),dv=new DataView(buf);
+  dv.setUint16(0,0,true);dv.setUint16(2,1,true);dv.setUint16(4,n,true);
+  let off=6+n*16;
+  entries.forEach((e,i)=>{
+    const o=i*16,w=e.w>=256?0:e.w,h=e.h>=256?0:e.h;
+    dv.setUint8(o,w);dv.setUint8(o+1,h);dv.setUint8(o+2,0);dv.setUint8(o+3,0);
+    dv.setUint16(o+4,1,true);dv.setUint16(o+6,32,true);
+    dv.setUint32(o+8,e.dib.length,true);dv.setUint32(o+12,off,true);
+    new Uint8Array(buf,off,e.dib.length).set(e.dib);off+=e.dib.length;
+  });
+  return new Blob([buf],{type:'image/x-icon'});
+}
+function imagedataToDib(im){
+  const w=im.width,h=im.height,d=im.data;
+  const rowBytes=w*4,pad=(4-(rowBytes%4))%4,px=rowBytes*h+pad*h;
+  const buf=new ArrayBuffer(40+px),dv=new DataView(buf);
+  dv.setUint32(0,40,true);dv.setInt32(4,w,true);dv.setInt32(8,h*2,true);
+  dv.setUint16(12,1,true);dv.setUint16(14,32,true);dv.setUint32(16,0,true);
+  const o=new Uint8Array(buf,40);
+  for(let y=h-1;y>=0;y--){
+    let p=(h-1-y)*(rowBytes+pad);
+    for(let x=0;x<w;x++,p+=4){const i=(y*w+x)*4;o[p]=d[i+2];o[p+1]=d[i+1];o[p+2]=d[i];o[p+3]=d[i+3];}
+  }
+  return o;
+}
+async function downloadICO(){
+  const sizes=icoSelectedSizes();
+  if(!sizes.length){toast('Выберите хотя бы один размер для .ico','err');blip(140,0.12,'sawtooth',0.03);return;}
+  const items=[{px:pxToHexStr(editData)}].concat(icoExtras);
+  const svg=last.svg;
+  const entries=[];
+  try{
+    for(const it of items){
+      const d=hexStrToPx(it.px),c=document.createElement('canvas');c.width=S;c.height=S;
+      const cx=c.getContext('2d'),id=cx.createImageData(S,S);id.data.set(d);cx.putImageData(id,0,0);
+      const src=svg||c.toDataURL('image/png');
+      for(const sz of sizes){
+        const im=await rasterizeSvg(src,sz);entries.push({w:sz,h:sz,dib:imagedataToDib(im)});
+      }
+    }
+  }catch(e){toast('Не удалось растеризовать SVG для .ico','err');blip(140,0.12,'sawtooth',0.03);return;}
+  download(buildICO(entries),'favicon.ico');
+  toast('favicon.ico: '+sizes.join(' + ')+' px · '+entries.length+' изображ.','ok');chord([784,988,1318],60);
 }
 function rangeFill(el){const mn=parseFloat(el.min),mx=parseFloat(el.max);el.style.setProperty('--p',((parseFloat(el.value)-mn)/(mx-mn)*100)+'%');}
 function syncControls(){
@@ -1393,6 +1532,14 @@ function bind(){
     copyText(css,'CSS-правило',e.currentTarget);
   });
   $('#dlPng').addEventListener('click',downloadPNG);
+  bindRecents();
+  $('#addCurrentIco').addEventListener('click',addCurrentToIco);
+  $('#dlIco').addEventListener('click',downloadICO);
+  $('#icoSizes').addEventListener('change',e=>{if(e.target.type==='checkbox')renderIcoPanel();});
+  $('#icoExtra').addEventListener('click',e=>{
+    const x=e.target.closest('.ie-x');if(!x)return;
+    icoExtras=icoExtras.filter(t=>t.id!==x.getAttribute('data-rm'));persistIcoExtras();renderIcoPanel();blip(240,0.05,'triangle',0.025);
+  });
   document.addEventListener('keydown',e=>{
     const t=e.target,tag=((t&&t.tagName)||'').toLowerCase();
     const typing=tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable);
@@ -1414,11 +1561,11 @@ function bind(){
   });
 }
 function init(){
-  buildGrid();buildDemos();seedShelf();renderShelf();
-  lastSpriteIndex=0;loadSpriteData(SPRITES[0].data,SPRITES[0].file,true);
-  markDemo();syncControls();bind();
+  buildGrid();loadRecents();loadIcoExtras();seedShelf();renderShelf();renderRecents();
+  loadSpriteData(SPRITES[0].data,'favicon-16.png',true);
+  syncControls();bind();
   requestAnimationFrame(()=>{fitZoom();rebuild();});
-  setTimeout(()=>toast('Сердце 16×16 на холсте. Нажмите C — сравнение с PNG.','ok'),800);
+  setTimeout(()=>toast('Загрузите PNG (или Ctrl+V) — недавние картинки сохраняются автоматически.','ok'),800);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
